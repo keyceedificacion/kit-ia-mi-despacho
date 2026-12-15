@@ -36,6 +36,10 @@
 - Las claves viven **solo** en **⚙ Ajustes** del kit (se guardan en el `localStorage` del navegador).
 - **Nunca** en archivos, `.env`, commits, capturas ni mensajes. Si el usuario pega una clave en el chat,
   no la repitas ni la escribas en ningún archivo, y recomiéndale rotarla.
+- **Que la clave nunca se pierda con un cambio:** no cambies `STORAGE_PREFIX` ni `KEYS` en
+  `shared/js/claude-client.js`, no agregues código que llame `localStorage.clear()` ni borre esas
+  entradas, y no cambies el puerto 8700 ni la dirección publicada. Guardar Ajustes con el campo vacío
+  no borra la clave; solo «Borrar claves» (con confirmación) la quita.
 
 ## Lo que no se toca sin permiso
 - `data/` (precios, normativa, UMA…) y las fórmulas o cálculos: `shared/js/calculo.js`,

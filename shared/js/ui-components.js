@@ -103,13 +103,19 @@ export function openSettings({ gemini = false } = {}) {
     dlg.addEventListener('close', () => {
       const action = dlg.returnValue;
       if (action === 'save') {
-        setKey(KEYS.anthropic, dlg.querySelector('#k-anthropic').value);
-        if (gemini) setKey(KEYS.gemini, dlg.querySelector('#k-gemini').value);
+        // Keyce: un campo vacío NO borra la clave guardada; solo «Borrar claves» la quita.
+        const a = dlg.querySelector('#k-anthropic').value.trim();
+        if (a) setKey(KEYS.anthropic, a);
+        if (gemini) { const g = dlg.querySelector('#k-gemini').value.trim(); if (g) setKey(KEYS.gemini, g); }
         toast('Ajustes guardados', 'ok');
       } else if (action === 'clear') {
-        setKey(KEYS.anthropic, '');
-        setKey(KEYS.gemini, '');
-        toast('Claves borradas de este navegador');
+        if (confirm('¿Seguro que quieres borrar las claves de este navegador? Tendrás que volver a pegarlas en Ajustes.')) {
+          setKey(KEYS.anthropic, '');
+          setKey(KEYS.gemini, '');
+          toast('Claves borradas de este navegador');
+        } else {
+          toast('No se borró nada');
+        }
       }
       dlg.remove();
       resolve(action === 'save');

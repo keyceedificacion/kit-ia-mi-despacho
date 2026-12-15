@@ -15,8 +15,13 @@ export const CLAUDE_MODEL = 'claude-opus-5';
 // Anthropic's recommended fallback model inside the same call.
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 
+// NO CAMBIAR estos nombres: son la «dirección» donde el navegador guarda las claves.
+// Si cambian, las claves ya guardadas dejan de encontrarse y parecen borradas.
 const STORAGE_PREFIX = 'igb-aec.';
 export const KEYS = { anthropic: 'anthropic_key', gemini: 'gemini_key' };
+
+// Pide al navegador que no borre este almacenamiento por falta de espacio.
+try { navigator.storage?.persist?.(); } catch { /* no disponible */ }
 
 export function getKey(name) {
   try { return localStorage.getItem(STORAGE_PREFIX + name) || ''; } catch { return ''; }
