@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Factibilidad del predio · IGB AEC Suite</title>
+<title>Factibilidad del predio · Keyce Edificación</title>
 <link rel="icon" href="../../shared/img/logo_igb.png">
 <link rel="stylesheet" href="../../shared/css/aec-theme.css">
 <style>
@@ -153,15 +153,20 @@ import { presetPicker } from '../../shared/js/presets.js';
 // Pure client-side normative calculator: no API calls, no keys, works offline.
 const DISCLAIMER = 'Cálculo normativo de referencia. Los coeficientes (COS/CUS), altura y reglas de estacionamiento provienen del documento oficial de uso de suelo del predio. El dimensionamiento definitivo y su validación corresponden al responsable del proyecto.';
 const STORE_KEY = 'igb-aec.factibilidad';
+// Keyce Edificación · caso Casa 10×27 Juriquilla (Municipio de Querétaro).
+// Fuente: VALORES DE EJEMPLO (supuestos típicos de fraccionamiento residencial en Juriquilla,
+// anteproyecto 2026-12-03). Sustituir por los del Dictamen de Uso de Suelo vigente del predio.
 const DEFAULTS = {
-  terreno: 300, frente: 15, fondo: 20, cos: 60, cus: 1.8, altura: 3,
-  modo: 'vivienda', cajPorViv: 1, viviendas: 4, m2PorCajon: 40,
-  pDesplante: 170, pConstruido: 480, pNiveles: 3, pCajones: 6,
+  terreno: 270, frente: 10, fondo: 27, cos: 70, cus: 1.4, altura: 2,
+  modo: 'vivienda', cajPorViv: 2, viviendas: 1, m2PorCajon: 40,
+  pDesplante: 174.25, pConstruido: 298.98, pNiveles: 2, pCajones: 3,
 };
 const FIELDS = Object.keys(DEFAULTS).filter((k) => k !== 'modo');
 // Presets: complete, coherent cases. All compute instantly in the browser (no API).
 const PRESETS = [
-  { id: 'condominio-4', cat: 'Vivienda', title: 'Condominio de 4 viviendas', meta: 'Terreno 300 m² (15×20), COS 60 %, CUS 1.8, 3 niveles. Da CUMPLE.', tags: ['1 cajón/vivienda'], data: DEFAULTS },
+  { id: 'casa-juriquilla', cat: 'Vivienda', title: 'Casa 10×27 · Juriquilla (Keyce)', meta: 'Terreno 270 m² (10×27), COS 70 %, CUS 1.4, 2 niveles, 2 cajones/vivienda. Fuente: valores de ejemplo, validar con el Dictamen de Uso de Suelo (Mpio. de Querétaro).', tags: ['Valores de ejemplo', '3 cajones'], data: DEFAULTS },
+  { id: 'condominio-4', cat: 'Vivienda', title: 'Condominio de 4 viviendas', meta: 'Terreno 300 m² (15×20), COS 60 %, CUS 1.8, 3 niveles. Da CUMPLE.', tags: ['1 cajón/vivienda'],
+    data: { terreno: 300, frente: 15, fondo: 20, cos: 60, cus: 1.8, altura: 3, modo: 'vivienda', cajPorViv: 1, viviendas: 4, m2PorCajon: 40, pDesplante: 170, pConstruido: 480, pNiveles: 3, pCajones: 6 } },
   { id: 'casa-cadereyta', cat: 'Vivienda', title: 'Casa 180 m² · Cadereyta', meta: 'Unifamiliar en 15×20, 2 niveles, 2 cajones. Caso del taller.', tags: ['Semidesierto'],
     data: { terreno: 300, frente: 15, fondo: 20, cos: 60, cus: 1.2, altura: 2, modo: 'vivienda', cajPorViv: 1, viviendas: 1, m2PorCajon: 40, pDesplante: 110, pConstruido: 180, pNiveles: 2, pCajones: 2 } },
   { id: 'horizontal-6', cat: 'Vivienda', title: 'Condominio horizontal · 6 casas', meta: 'Terreno 600 m² (20×30), COS 60 %, CUS 1.5, 2 niveles.', tags: ['Desarrollo'],
