@@ -8,14 +8,15 @@
 //   pdf.save('presupuesto.pdf');
 
 import { loadScript, LOGO_URL, fmt, downloadBlob } from './ui-components.js';
+import { DESPACHO, contactoPie } from './despacho.js';
 
 const COLORS = {
   ink: [15, 20, 25],
   text: [26, 26, 26],
   dim: [107, 107, 107],
   line: [227, 225, 220],
-  accent: [27, 94, 126],
-  accentWash: [232, 241, 245],
+  accent: [15, 35, 80],        // azul marino Keyce
+  accentWash: [252, 240, 228], // naranja Keyce muy claro
   sunken: [242, 241, 237],
   warn: [201, 130, 47],
 };
@@ -48,9 +49,10 @@ async function loadLibs() {
  * @param {string} [opts.subtitle]
  * @param {string} [opts.docId]      Folio shown top-right
  * @param {string} [opts.disclaimer] Printed at the end and in small type in every footer
+ * @param {string} [opts.leyenda]    Leyenda de validación al pie de cada página
  * @param {'portrait'|'landscape'} [opts.orientation]
  */
-export async function createPdf({ title, subtitle = '', docId = '', disclaimer = '', orientation = 'portrait' }) {
+export async function createPdf({ title, subtitle = '', docId = '', disclaimer = '', leyenda = '', orientation = 'portrait' }) {
   const [JsPDF, logo] = await Promise.all([loadLibs(), logoDataUrl()]);
   const doc = new JsPDF({ unit: 'mm', format: 'letter', orientation });
   const W = doc.internal.pageSize.getWidth();
@@ -70,7 +72,7 @@ export async function createPdf({ title, subtitle = '', docId = '', disclaimer =
     doc.text(title, PAGE.margin + 27, PAGE.margin + 2);
     doc.setFont('helvetica', 'normal').setFontSize(8.5).setTextColor(...COLORS.dim);
     if (subtitle) doc.text(subtitle, PAGE.margin + 27, PAGE.margin + 7);
-    doc.text('IGB AEC Suite', W - PAGE.margin, PAGE.margin + 2, { align: 'right' });
+    doc.text(DESPACHO.nombre, W - PAGE.margin, PAGE.margin + 2, { align: 'right' });
     if (docId) doc.text(docId, W - PAGE.margin, PAGE.margin + 7, { align: 'right' });
     doc.setDrawColor(...COLORS.accent).setLineWidth(0.6);
     doc.line(PAGE.margin, PAGE.margin + PAGE.headerH - 10, W - PAGE.margin, PAGE.margin + PAGE.headerH - 10);
@@ -202,13 +204,14 @@ export async function createPdf({ title, subtitle = '', docId = '', disclaimer =
     }
     // Footers with page numbers
     const pages = doc.getNumberOfPages();
-    const stamp = `Generado el ${fmt.date()} · IGB AEC Suite`;
+    const stamp = `Generado el ${fmt.date()} · ${contactoPie()}`;
     for (let i = 1; i <= pages; i++) {
       doc.setPage(i);
       doc.setDrawColor(...COLORS.line).setLineWidth(0.2).line(PAGE.margin, H - PAGE.footerH + 2, W - PAGE.margin, H - PAGE.footerH + 2);
       doc.setFont('helvetica', 'normal').setFontSize(7).setTextColor(...COLORS.dim);
       doc.text(stamp, PAGE.margin, H - PAGE.footerH + 6);
       doc.text(`Página ${i} de ${pages}`, W - PAGE.margin, H - PAGE.footerH + 6, { align: 'right' });
+      if (leyenda) doc.setFont('helvetica', 'bold').text(leyenda, PAGE.margin, H - PAGE.footerH + 10);
     }
   }
   return api;
