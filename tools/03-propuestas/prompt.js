@@ -3,7 +3,7 @@
 // percentages per phase. Amounts and weeks come from the user's monto/plazo via code.
 // Imported by index.html and by generate-example.mjs; keep free of DOM code.
 
-export const DEFAULT_DESPACHO = 'Estudio Marqués Arquitectos';
+export const DEFAULT_DESPACHO = 'Keyce Edificación';
 
 export const DISCLAIMER = 'Propuesta comercial generada con apoyo de IA a partir de los datos capturados por el despacho. Montos y plazos definidos por el despacho; distribución por fase de referencia (adaptación, sin norma). Revísela antes de enviarla al cliente.';
 

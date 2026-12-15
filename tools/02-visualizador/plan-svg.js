@@ -195,19 +195,19 @@ export function dibujarPlano(plano0) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="${esc(v.plano.titulo || 'Planta arquitectónica')}">
 <style>
 .street{fill:#081430}.street-t{font-size:11px;letter-spacing:.3em;fill:#9fb2d4;font-weight:700;font-family:'Space Mono',Menlo,monospace}
-.lot{fill:#0b1a3d;stroke:rgba(230,193,105,.55);stroke-width:1.2;stroke-dasharray:8 5}
+.lot{fill:#0b1a3d;stroke:rgba(232, 137, 58,.55);stroke-width:1.2;stroke-dasharray:8 5}
 .room{stroke:none}.room.open{stroke:#4fd08a;stroke-width:1;stroke-dasharray:4 3}
 .wall{fill:none;stroke:#eef2f8;stroke-width:${WALL};stroke-linejoin:miter}
 .step{stroke:#9fb2d4;stroke-width:1}
 .gap{stroke:#0b1a3d;stroke-width:${WALL + 2};stroke-linecap:butt}
-.win{stroke:#e6c169;stroke-width:1.6}.win.thin{stroke-width:1}
+.win{stroke:#e8893a;stroke-width:1.6}.win.thin{stroke-width:1}
 .door{stroke:#eef2f8;stroke-width:2}.swing{fill:none;stroke:#9fb2d4;stroke-width:.9;stroke-dasharray:3 2}
 .door.main,.swing.main{stroke:#f7dc93}.door.main{stroke-width:3}
-.acc{font-size:9.5px;font-weight:700;fill:#e6c169;letter-spacing:.06em}
+.acc{font-size:9.5px;font-weight:700;fill:#e8893a;letter-spacing:.06em}
 .rname{fill:#ffffff;font-weight:700}.rdim{fill:#9fb2d4;font-size:9.5px;font-family:'Space Mono',Menlo,monospace}
-.dimln{stroke:rgba(230,193,105,.6);stroke-width:.9}.dimln.outer{stroke:#e6c169;stroke-width:1.1}.tick{stroke:#e6c169;stroke-width:1.2}
+.dimln{stroke:rgba(232, 137, 58,.6);stroke-width:.9}.dimln.outer{stroke:#e8893a;stroke-width:1.1}.tick{stroke:#e8893a;stroke-width:1.2}
 .dim{font-size:10px;fill:#eef2f8;font-family:'Space Mono',Menlo,monospace}
-.lvl{font-size:13px;font-weight:700;fill:#e6c169;letter-spacing:.08em;font-family:'Space Mono',Menlo,monospace}.lvl-a{font-size:11px;fill:#9fb2d4}
+.lvl{font-size:13px;font-weight:700;fill:#e8893a;letter-spacing:.08em;font-family:'Space Mono',Menlo,monospace}.lvl-a{font-size:11px;fill:#9fb2d4}
 </style>
 <rect width="100%" height="100%" fill="#0a1836"/>
 ${body}

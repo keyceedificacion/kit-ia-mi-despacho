@@ -2,6 +2,7 @@
 // formatters, Excel export. No framework; plain DOM.
 
 import { KEYS, getKey, setKey, CLAUDE_MODEL } from './claude-client.js';
+import { DESPACHO } from './despacho.js';
 
 const SHARED = new URL('../', import.meta.url);
 export const LOGO_URL = new URL('img/logo_igb.png', SHARED).href;
@@ -53,11 +54,11 @@ export function appHeader(mount, { num, title, settings = true, extra = '' }) {
   mount.innerHTML = `
     <header class="app-header">
       <div class="container">
-        <a class="brand" href="${DEMO_URL}" title="Volver a las herramientas">IGB<span class="sep">·</span>AEC</a>
+        <a class="brand" href="${DEMO_URL}" title="Volver a las herramientas" style="display:inline-flex;align-items:center;gap:10px"><img src="${LOGO_URL}" alt="" style="height:30px;width:auto;display:block">${escapeHtml(DESPACHO.corto)}<span class="sep">·</span>EDIFICACIÓN</a>
         <span class="tool-title">${num ? `<span class="tool-num">${escapeHtml(num)}</span>` : ''}${escapeHtml(title)}</span>
         <span class="spacer"></span>
         ${extra}
-        ${settings ? `<button class="btn btn-ghost btn-sm" data-action="settings" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#e6c169" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Ajustes</button>` : ''}
+        ${settings ? `<button class="btn btn-ghost btn-sm" data-action="settings" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#e8893a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Ajustes</button>` : ''}
         <a class="back" href="${DEMO_URL}">← Herramientas</a>
       </div>
     </header>`;

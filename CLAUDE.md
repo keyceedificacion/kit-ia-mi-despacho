@@ -7,6 +7,17 @@
 - Después de cada cambio, pide al usuario que lo revise en el navegador recargando sin caché:
   **Ctrl + F5** (Windows) o **Comando + Mayús + R** (Mac).
 
+## Mi despacho
+- **Nombre:** Keyce Edificación
+- **Ciudad:** Querétaro, Qro. (Juriquilla y zona metropolitana)
+- **Especialidad:** construcción y proyecto
+- **Proyectos típicos:** casas habitación y edificaciones
+- **Colores de marca:** principal (acento) naranja `#e8893a`, secundario azul marino `#0a1836`
+- **Logo:** `logo/logo-keyce.png` (copiado a `shared/img/logo_igb.png`, que es el que usa todo el kit). Provisional, hecho con texto; sustituir por el oficial.
+- **Datos de contacto:** en `shared/js/despacho.js` (aparecen al pie de los PDF).
+- **Tono de las propuestas:** formal y claro.
+- Usa estos datos como predeterminados al redactar textos (propuestas, contenido, ejemplos).
+
 ## Qué es este proyecto
 - Sitio **estático**: HTML, CSS y JavaScript con módulos ES. **Sin backend, sin build, sin npm install.**
 - Estructura: `index.html` (portada que lleva a `demo/`), `demo/index.html` (launcher con las tarjetas),

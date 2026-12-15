@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IGB AEC Suite — design tokens + base components
+   Keyce Edificación (Kit IGB AEC) — design tokens + base components
    Dark "blueprint" theme: ink → navy with a faint gold drafting grid, gold
    hairlines, Fraunces (display) / Archivo (UI) / Space Mono (data).
    Print stays light: the fichas and presupuestos go on paper.
@@ -15,13 +15,13 @@
   --navy: #0a1836;
   --navy-2: #0f2350;
   --navy-3: #13284f;
-  --gold: #e6c169;
-  --gold-bright: #f7dc93;
-  --gold-deep: #b8912f;
+  --gold: #e8893a;          /* naranja Keyce (antes #e8893a) */
+  --gold-bright: #f2a766;
+  --gold-deep: #b9692a;
   --paper: #eef2f8;
   --muted: #9fb2d4;
-  --line: rgba(230, 193, 105, .16);
-  --line-strong: rgba(230, 193, 105, .38);
+  --line: rgba(232, 137, 58, .16);
+  --line-strong: rgba(232, 137, 58, .38);
   --ok: #4fd08a;
   --bad: #f0776a;
 
@@ -43,7 +43,7 @@
   --warn: #f2a65a;
   --danger: var(--bad);
 
-  --accent-wash: rgba(230, 193, 105, .09);
+  --accent-wash: rgba(232, 137, 58, .09);
   --warn-wash: rgba(242, 166, 90, .12);
   --danger-wash: rgba(240, 119, 106, .12);
   --ok-wash: rgba(79, 208, 138, .11);
@@ -76,10 +76,10 @@ body {
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image:
-    linear-gradient(rgba(230, 193, 105, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(230, 193, 105, .07) 1px, transparent 1px),
-    linear-gradient(rgba(230, 193, 105, .035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(230, 193, 105, .035) 1px, transparent 1px);
+    linear-gradient(rgba(232, 137, 58, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 137, 58, .07) 1px, transparent 1px),
+    linear-gradient(rgba(232, 137, 58, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 137, 58, .035) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 80%);
           mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 80%);
@@ -94,7 +94,7 @@ a { color: var(--gold); text-underline-offset: 3px; }
 code, .mono { font-family: var(--mono); font-size: .88em; }
 small, .dim { color: var(--text-dim); }
 [hidden] { display: none !important; }
-::selection { background: rgba(230, 193, 105, .35); color: #fff; }
+::selection { background: rgba(232, 137, 58, .35); color: #fff; }
 
 /* ---------- Layout ---------- */
 
@@ -113,7 +113,7 @@ small, .dim { color: var(--text-dim); }
 .app-header {
   background: linear-gradient(180deg, rgba(10, 24, 54, .96), rgba(10, 24, 54, .88));
   border-bottom: 1px solid var(--gold-deep);
-  box-shadow: 0 1px 0 rgba(230, 193, 105, .25), 0 8px 24px rgba(0, 0, 0, .35);
+  box-shadow: 0 1px 0 rgba(232, 137, 58, .25), 0 8px 24px rgba(0, 0, 0, .35);
   position: sticky; top: 0; z-index: 20;
   padding-top: env(safe-area-inset-top);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -163,9 +163,9 @@ select { appearance: none; -webkit-appearance: none; padding-right: 34px;
   background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 select option { background: var(--navy-2); color: var(--paper); }
 textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
-input:hover, select:hover, textarea:hover { border-color: rgba(230, 193, 105, .35); }
+input:hover, select:hover, textarea:hover { border-color: rgba(232, 137, 58, .35); }
 input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(230, 193, 105, .28);
+  outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232, 137, 58, .28);
 }
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
   outline: 2px solid var(--gold-bright); outline-offset: 2px;
@@ -177,7 +177,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--gold); }
 .segmented span { display: block; padding: 9px 6px; font-size: .86rem; border-left: 1px solid rgba(159, 178, 212, .22); background: var(--navy-2); color: var(--muted); height: 100%; }
 .segmented label:first-child span { border-left: 0; }
 .segmented label:hover span { color: var(--paper); }
-.segmented input:checked + span { background: rgba(230, 193, 105, .16); color: var(--gold-bright); font-weight: 700; box-shadow: inset 0 -2px 0 var(--gold); }
+.segmented input:checked + span { background: rgba(232, 137, 58, .16); color: var(--gold-bright); font-weight: 700; box-shadow: inset 0 -2px 0 var(--gold); }
 .segmented input:focus-visible + span { outline: 2px solid var(--gold-bright); outline-offset: -2px; }
 
 /* ---------- Buttons ---------- */
@@ -192,7 +192,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--gold); }
 }
 .btn:hover { border-color: var(--gold); color: var(--gold-bright); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn-primary { background: var(--navy-3); border-color: var(--gold); color: var(--gold-bright); box-shadow: inset 0 0 0 1px rgba(230, 193, 105, .12); }
+.btn-primary { background: var(--navy-3); border-color: var(--gold); color: var(--gold-bright); box-shadow: inset 0 0 0 1px rgba(232, 137, 58, .12); }
 .btn-primary:hover { background: #1a3566; border-color: var(--gold-bright); color: #fff; }
 .btn-ghost { border-color: transparent; background: transparent; color: var(--muted); }
 .btn-ghost:hover { border-color: transparent; color: var(--gold-bright); }
@@ -207,16 +207,16 @@ input[type=checkbox], input[type=radio] { accent-color: var(--gold); }
   position: relative; display: block; width: min(220px, 70%); aspect-ratio: 16 / 10; margin: 0 auto 14px;
   border: 1px solid var(--line-strong); border-radius: 3px; overflow: hidden;
   background:
-    linear-gradient(rgba(230, 193, 105, .10) 1px, transparent 1px) 0 0 / 100% 12px,
-    linear-gradient(90deg, rgba(230, 193, 105, .10) 1px, transparent 1px) 0 0 / 12px 100%,
+    linear-gradient(rgba(232, 137, 58, .10) 1px, transparent 1px) 0 0 / 100% 12px,
+    linear-gradient(90deg, rgba(232, 137, 58, .10) 1px, transparent 1px) 0 0 / 12px 100%,
     var(--surface-sunken);
 }
 .scan::before { /* a schematic floor plan being "read" */
   content: ''; position: absolute; inset: 18% 14%;
-  border: 1.5px solid rgba(230, 193, 105, .55);
+  border: 1.5px solid rgba(232, 137, 58, .55);
   background:
-    linear-gradient(rgba(230, 193, 105, .55), rgba(230, 193, 105, .55)) 42% 0 / 1.5px 60% no-repeat,
-    linear-gradient(rgba(230, 193, 105, .55), rgba(230, 193, 105, .55)) 0 60% / 70% 1.5px no-repeat;
+    linear-gradient(rgba(232, 137, 58, .55), rgba(232, 137, 58, .55)) 42% 0 / 1.5px 60% no-repeat,
+    linear-gradient(rgba(232, 137, 58, .55), rgba(232, 137, 58, .55)) 0 60% / 70% 1.5px no-repeat;
 }
 .scan::after {
   content: ''; position: absolute; top: 0; bottom: 0; width: 34%; left: -34%;
@@ -246,7 +246,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--gold); }
   color: var(--muted); background: var(--surface-sunken); white-space: nowrap;
 }
 .badge-tier1 { color: var(--ok); border-color: rgba(79, 208, 138, .45); background: var(--ok-wash); }
-.badge-tier2 { color: var(--gold-bright); border-color: rgba(230, 193, 105, .45); background: var(--accent-wash); }
+.badge-tier2 { color: var(--gold-bright); border-color: rgba(232, 137, 58, .45); background: var(--accent-wash); }
 .badge-tier3 { color: var(--muted); border-color: rgba(159, 178, 212, .4); background: rgba(159, 178, 212, .08); }
 .badge-danger { color: var(--bad); border-color: rgba(240, 119, 106, .5); background: var(--danger-wash); }
 
@@ -280,11 +280,11 @@ table.data th {
 }
 table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.data td.num, table.data th.num { text-align: right; font-family: var(--mono); font-size: .82rem; white-space: nowrap; }
-table.data tr.group td { background: rgba(230, 193, 105, .07); color: var(--gold-bright); font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+table.data tr.group td { background: rgba(232, 137, 58, .07); color: var(--gold-bright); font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
 table.data tr.group td.num { color: var(--gold-bright); }
 table.data tr.total td { font-weight: 700; color: #fff; background: var(--surface-sunken); border-bottom: 0; }
 table.data tr.grand td { font-weight: 700; color: var(--ink); background: var(--gold); font-size: .98rem; }
-table.data tbody tr:not(.group):not(.total):not(.grand):hover td { background: rgba(230, 193, 105, .04); }
+table.data tbody tr:not(.group):not(.total):not(.grand):hover td { background: rgba(232, 137, 58, .04); }
 
 /* ---------- Stat tiles ("instrument" KPIs) ---------- */
 
@@ -335,7 +335,7 @@ dialog.modal .modal-foot { padding: 12px 20px; border-top: 1px solid var(--line)
   border: 1px dashed var(--line-strong); border-radius: var(--radius-lg);
   padding: 48px 24px; text-align: center; color: var(--text-dim); background: rgba(10, 24, 54, .5);
 }
-.empty .big { font-family: var(--mono); font-size: 1.9rem; color: rgba(230, 193, 105, .4); margin-bottom: 10px; letter-spacing: .06em; }
+.empty .big { font-family: var(--mono); font-size: 1.9rem; color: rgba(232, 137, 58, .4); margin-bottom: 10px; letter-spacing: .06em; }
 
 /* ---------- Tool icon tile (portada + headers) ---------- */
 
@@ -349,7 +349,7 @@ dialog.modal .modal-foot { padding: 12px 20px; border-top: 1px solid var(--line)
 .preset-cats { display: flex; flex-wrap: wrap; gap: 6px; }
 .preset-cat { font: inherit; font-size: .8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(159, 178, 212, .25); background: transparent; color: var(--muted); cursor: pointer; min-height: 32px; }
 .preset-cat:hover { color: var(--paper); border-color: var(--line-strong); }
-.preset-cat[aria-pressed=true] { background: rgba(230, 193, 105, .16); border-color: var(--gold); color: var(--gold-bright); }
+.preset-cat[aria-pressed=true] { background: rgba(232, 137, 58, .16); border-color: var(--gold); color: var(--gold-bright); }
 .preset-search { margin-left: auto; max-width: 240px; padding: 7px 12px !important; font-size: .85rem !important; }
 .preset-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 260px); gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; scrollbar-color: var(--gold-deep) transparent; }
 .preset {

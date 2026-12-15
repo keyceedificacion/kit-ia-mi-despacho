@@ -5,7 +5,7 @@
 // sent to Gemini with the photo as reference, in parallel with Claude, to keep the demo fast.
 // Imported by index.html and by generate-example.mjs; keep free of DOM code.
 
-export const DEFAULT_DESPACHO = 'Estudio Marqués Arquitectos';
+export const DEFAULT_DESPACHO = 'Keyce Edificación';
 
 export const DISCLAIMER = 'Textos generados con IA a partir de la descripción del despacho; revísalos antes de publicar. Renders: imágenes conceptuales generadas por IA, no son fotografías de la obra y no sustituyen el proyecto ejecutivo.';
 

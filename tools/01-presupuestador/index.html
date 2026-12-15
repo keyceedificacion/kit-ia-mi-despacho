@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Presupuestador paramétrico · IGB AEC Suite</title>
+<title>Presupuestador paramétrico · Keyce Edificación</title>
 <link rel="icon" href="../../shared/img/logo_igb.png">
 <link rel="stylesheet" href="../../shared/css/aec-theme.css">
 <style>
@@ -21,7 +21,7 @@
   .sources td { font-size: .8rem; }
   #result table.data td.num { font-size: .78rem; }
   table.data tr.subgroup td { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 10px; }
-  table.data tr.sys-total td { font-weight: 700; color: var(--gold-bright); border-bottom: 1px solid var(--line-strong); background: rgba(230, 193, 105, .05); }
+  table.data tr.sys-total td { font-weight: 700; color: var(--gold-bright); border-bottom: 1px solid var(--line-strong); background: rgba(232, 137, 58, .05); }
   table.data.resumen .bar-cell { width: 34%; min-width: 90px; }
   table.data.resumen .bar { display: block; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--gold-deep), var(--gold)); }
   @media print { table.data.resumen .bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
@@ -400,6 +400,7 @@ async function downloadPdf() {
     subtitle: `${TIPOS_OBRA[params.tipo].label} · ${fmt.num(params.superficie)} m² · ${params.zonaLabel}, Querétaro`,
     docId: id,
     disclaimer: DISCLAIMER,
+    leyenda: 'Presupuesto de referencia, sujeto a validación',
   });
   pdf.keyValues([
     ['Tipo de obra', TIPOS_OBRA[params.tipo].label],
